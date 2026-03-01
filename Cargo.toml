@@ -1,0 +1,16 @@
+[package]
+name = "async-xcap"
+version = "0.1.0"
+edition = "2021"
+description = "Async cross-platform window capture"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+image = { version = "0.25", default-features = false }
+thiserror = "2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+screencapturekit = { version = "1.5", features = ["async", "macos_14_0"] }
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+xcap = "0.8"
